@@ -69,7 +69,7 @@ class Mountain(RandomTerrain):
 
 
 class World:
-    """Fælles funktioner for tilfældige kort og sandkassekort."""
+#Fælles funktioner for tilfældige kort og sandkassekort.
 
     def __init__(self):
         self.grass = Grass()
@@ -82,6 +82,7 @@ class World:
             for _ in range(LODRET)
         ]
 
+#tjekker om position er inde for kortet og generer et terrain
     def set_terrain(self, position, terrain):
         col, row = position
 
@@ -90,6 +91,7 @@ class World:
 
         self.grid[row][col] = terrain
 
+# tegner hele kortet 1 felt ad gangen
     def draw(self, screen):
         for row in range(LODRET):
             for col in range(VANDRET):
@@ -102,6 +104,7 @@ class World:
                 )
                 pygame.draw.rect(screen, terrain.color, rect)
 
+# tegner ruten over kortet
     def draw_path(self, screen, path):
         if len(path) < 2:
             return
@@ -116,6 +119,7 @@ class World:
 
         pygame.draw.lines(screen, PATH_COLOR, False, points, 3)
 
+# finder gyldige felter programmet kan gå på
     def neighbors(self, position):
         col, row = position
         directions = [
@@ -145,6 +149,7 @@ class World:
 
         return result
 
+# hvor meget det koster at flytte fra current til next_position
     def movement_cost(self, current, next_position):
         col, row = next_position
         terrain = self.grid[row][col]
@@ -166,6 +171,7 @@ class World:
 
         return terrain_cost
 
+# tjekker om et felt er gras / bliver brugt under neighbors og ved valg af slut punkt
     def is_grass(self, position):
         col, row = position
 
@@ -176,7 +182,7 @@ class World:
 
 
 class RandomWorld(World):
-    """Et kort med tilfældigt placeret vand og bjerge."""
+#Et kort med tilfældigt placeret vand og bjerge.
 
     def __init__(self):
         super().__init__()
@@ -185,7 +191,7 @@ class RandomWorld(World):
 
 
 class SandboxWorld(World):
-    """Et tomt kort med græs, som spilleren kan redigere med tastaturet."""
+#Et tomt kort med græs, som spilleren kan redigere med tastaturet.
 
     def __init__(self):
         super().__init__()
