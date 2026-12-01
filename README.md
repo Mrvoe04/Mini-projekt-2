@@ -1,7 +1,9 @@
 # Mini-projekt-2
-Et projekt lavet for at kunne finde den billigste vej igennem et random genereret pygame grid med en sandkasse mulighed
+Et projekt lavet for at kunne finde den billigste vej igennem et random genereret pygame grid med en sandkasse mulighed for sjovens skyld
 
-For at kunne se en pygame, skal der trykkes på " Random " eller " Sandbox " knappen
+Requirements:
+pygame
+PyQt6
 
 --------------------------------------
 Billede af Program i praxis
