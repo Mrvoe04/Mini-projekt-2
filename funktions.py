@@ -9,11 +9,7 @@ def calculate_path_cost(world, path):
     return total_cost
 
 def find_path(world, start, goal):
-    """
-    
-      Dijkstras algoritme.
-    
-    """
+     # Dijkstras algoritme.
     frontier = PriorityQueue()
     frontier.put((0, start))
 
